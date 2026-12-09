@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PELUANG KELAS 12.7 GAME THEFT AUTO</title>
+<meta name="claude:search" content="Game mengemudi mobil tampak atas bertema kota ala GTA untuk belajar peluang matematika kelas 12. Pemain menyetir ke penanda misi lalu menjawab soal pilihan ganda A sampai E. Tampilan gelap dengan aksen hijau lemon, ada kontrol keyboard dan layar sentuh.">
+<style>
+:root{--bg:#0b1115;--panel:#1b272e;--line:#43545c;--ink:#f4f6f2;--mute:#d1dbde;--lime:#caff3d;--orange:#ff9e35;--btn2:#293840;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#0b1115;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.screen{display:none;min-height:100vh;padding:24px 5vw 40px}.active{display:block}
+.cover{align-items:center;background:linear-gradient(110deg,#080e12 10%,#132127dd 70%),repeating-linear-gradient(135deg,#293a3d 0 3px,#111a1e 3px 18px)}
+.cover.active{display:flex}
+.hero{max-width:760px}
+.hero h1{font-size:clamp(42px,8vw,86px);line-height:.95;text-shadow:5px 5px #29383d;margin:10px 0 18px}
+.hero h1 span,.brand,.card h3{color:var(--lime)}
+p{line-height:1.6;color:var(--mute)}
+.eyebrow{color:var(--orange);font-weight:bold;letter-spacing:3px;font-size:13px}
+.top,.nav,.stats{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-size:13px;font-weight:bold;letter-spacing:2px}
+.tag,.stat{border:1px solid #53636a;border-radius:20px;padding:8px 12px;font-size:12px}
+.btn{background:var(--lime);color:#111;border:0;border-radius:7px;padding:13px 18px;font-weight:bold;cursor:pointer;font-size:14px}
+.btn:focus-visible,.choice:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.alt{background:var(--btn2);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.content{max-width:1050px}
+h2{font-size:clamp(28px,4vw,42px);margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px;margin:12px 0}
+.card h3{margin-top:0}
+.formula{background:#0b1318;border-left:4px solid var(--lime);padding:13px;color:#efffc9;font-size:19px;font-weight:bold;margin:12px 0}
+.keys{display:flex;gap:8px;flex-wrap:wrap}.keys b{border:1px solid #53636a;border-radius:6px;padding:4px 9px;background:#0b1318}
+/* game */
+#s3{padding:12px 3vw 18px}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar{height:8px;background:var(--btn2);width:120px;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--lime);width:0;transition:width .4s}
+.stage{position:relative;border:2px solid #53636a;border-radius:12px;overflow:hidden;background:#12191d;height:calc(100vh - 150px);min-height:340px}
+canvas{display:block;width:100%;height:100%}
+.objective{position:absolute;left:10px;top:10px;background:#0b1115cc;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;max-width:70%}
+.objective b{color:var(--lime)}
+.pad{position:absolute;bottom:12px;display:flex;gap:8px;touch-action:none}
+.pad.l{left:12px}.pad.r{right:12px}
+.pad button{width:60px;height:60px;border-radius:12px;border:1px solid #53636a;background:#0b1115bb;color:#fff;font-size:22px;touch-action:none;user-select:none}
+.pad button.on{background:var(--lime);color:#111}
+.modal{position:absolute;inset:0;background:#05090cd9;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.modal.show{display:flex}
+.mission{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px;width:100%;max-width:560px;max-height:100%;overflow:auto}
+.mission h3{margin:4px 0 6px;font-size:24px}
+.choice{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;background:var(--btn2);border:1px solid #53636a;border-radius:7px;color:#fff;cursor:pointer;font-size:15px}
+.choice.correct{background:#25452b;border-color:#8be58b}.choice.wrong{background:#512d2d;border-color:#e88b8b}.choice:disabled{cursor:default}
+.feedback{min-height:20px;line-height:1.5;font-weight:bold;margin:8px 0}
+@media(max-width:700px){.stage{height:calc(100vh - 190px)}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style></head><body>
+
+<section class="screen cover active" id="s0"><div class="hero">
+<div class="eyebrow">LOS SANTOS • SCHOOL EDITION</div>
+<h1>PELUANG<br><span>KELAS 12.7</span><br>GAME THEFT AUTO</h1>
+<p>Setir mobilmu keliling kota, temukan penanda misi, lalu pecahkan teka-teki peluang di setiap pemberhentian.</p>
+<p><span class="tag">MATEMATIKA XII</span> <span class="tag">OPEN WORLD</span> <span class="tag">5 MISI</span></p>
+<button class="btn" onclick="go(1)">MULAI PETUALANGAN →</button></div></section>
+
+<section class="screen" id="s1"><div class="top"><b class="brand">GTA • PROBABILITY CITY</b><span class="tag">BRIEFING</span></div>
+<div class="content"><div class="eyebrow">MISI 00 — BRIEFING</div><h2>Cara bermain</h2>
+<div class="grid">
+<div class="card"><h3>Setir</h3><p>Kemudi mobil dengan tombol panah atau WASD. Di ponsel, pakai tombol di layar.</p><div class="keys"><b>↑ W</b><b>↓ S</b><b>← A</b><b>→ D</b></div></div>
+<div class="card"><h3>Cari misi</h3><p>Ikuti panah hijau di atas mobil menuju penanda bernomor, lalu masuk ke lingkarannya.</p></div>
+<div class="card"><h3>Jawab soal</h3><p>Pilih satu opsi A sampai E. Jawaban benar mendapat 100 XP. Hindari gedung dan mobil lain agar waktumu tidak terbuang.</p></div></div>
+<div class="nav"><button class="btn alt" onclick="go(0)">← KEMBALI</button><button class="btn" onclick="go(2)">LANJUT KE MATERI →</button></div></div></section>
+
+<section class="screen" id="s2"><div class="top"><b class="brand">GTA • PROBABILITY CITY</b><span class="tag">MATERI</span></div>
+<div class="content"><div class="eyebrow">DATABASE KOTA</div><h2>Materi: Peluang</h2>
+<div class="card"><h3>Konsep dasar</h3><p>Ruang sampel (S) adalah semua hasil yang mungkin. Kejadian (A) adalah hasil yang diperhatikan.</p><div class="formula">P(A) = n(A) / n(S)</div></div>
+<div class="card"><h3>Rentang dan komplemen</h3><div class="formula">0 ≤ P(A) ≤ 1</div><div class="formula">P(A komplemen) = 1 − P(A)</div></div>
+<div class="card"><h3>Kejadian majemuk</h3><p>Saling lepas:</p><div class="formula">P(A ∪ B) = P(A) + P(B)</div><p>Saling bebas:</p><div class="formula">P(A ∩ B) = P(A) × P(B)</div><p>Bersyarat:</p><div class="formula">P(A | B) = P(A ∩ B) / P(B)</div></div>
+<div class="nav"><button class="btn alt" onclick="go(1)">← BRIEFING</button><button class="btn" onclick="startGame()">MULAI MISI GAME →</button></div></div></section>
+
+<section class="screen" id="s3">
+<div class="top" style="margin-bottom:8px"><b class="brand">GTA • PROBABILITY CITY</b>
+<div class="hud"><span class="stat">XP: <b id="xp">0</b></span><span class="stat">MISI: <b id="no">1 / 5</b></span><span class="stat">WAKTU: <b id="time">0:00</b></span><div class="bar"><div class="fill" id="fill"></div></div>
+<button class="btn alt" style="padding:8px 12px" onclick="go(2)">MATERI</button><button class="btn alt" style="padding:8px 12px" onclick="startGame()">ULANG</button></div></div>
+<div class="stage" id="stage"><canvas id="cv"></canvas>
+<div class="objective" id="obj"></div>
+<div class="pad l"><button data-k="left" aria-label="Belok kiri">◀</button><button data-k="right" aria-label="Belok kanan">▶</button></div>
+<div class="pad r"><button data-k="down" aria-label="Rem">▼</button><button data-k="up" aria-label="Gas">▲</button></div>
+<div class="modal" id="modal"><div class="mission">
+<div class="eyebrow" id="mtag">MISSION 01</div><h3 id="title"></h3><p id="question"></p>
+<div id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="btn" id="next" onclick="nextMission()" disabled>LANJUT MISI →</button></div></div></div></section>
+
+<section class="screen" id="s4"><div class="top"><b class="brand">GTA • PROBABILITY CITY</b><span class="tag">GAME COMPLETE</span></div>
+<div class="content"><div class="eyebrow">MISSION ACCOMPLISHED</div><h2>Petualangan selesai!</h2>
+<div class="card"><div style="font-size:30px;color:var(--orange);font-weight:bold" id="finalxp">0 XP</div><h3 id="rank"></h3><p id="result"></p><p id="ftime"></p></div>
+<div class="nav"><button class="btn alt" onclick="go(2)">PELAJARI MATERI</button><button class="btn" onclick="startGame()">MAIN LAGI ↻</button></div></div></section>
+
+<script>
+const data=[
+["The Dice Deal","Sebuah dadu bersisi 6 dilempar sekali. Peluang muncul angka lebih dari 4 adalah ...",["1/6","1/3","1/2","2/3","5/6"],1,"Angka lebih dari 4 adalah {5,6}. Ada 2 hasil dari 6 kemungkinan, jadi 2/6 = 1/3."],
+["Coin Street","Dua koin dilempar bersamaan. Peluang muncul tepat satu gambar adalah ...",["1/4","1/2","3/4","1","2/3"],1,"Ruang sampel {GG,GA,AG,AA}. Tepat satu gambar adalah GA dan AG, jadi 2/4 = 1/2."],
+["Lucky Locker","Kotak berisi 4 bola merah dan 6 bola biru. Peluang mengambil bola merah adalah ...",["1/5","2/5","3/5","1/2","4/5"],1,"Ada 4 bola merah dari total 10 bola. Peluangnya 4/10 = 2/5."],
+["No Return Mission","Kotak berisi 3 bola merah dan 2 biru. Satu bola merah diambil dan tidak dikembalikan. Peluang pengambilan kedua merah adalah ...",["1/5","1/2","2/5","3/5","3/4"],1,"Setelah satu merah diambil, tersisa 2 merah dari 4 bola. Peluangnya 2/4 = 1/2."],
+["Final Probability Run","P(A)=1/2 dan P(B)=1/3. Jika A dan B saling bebas, P(A dan B) adalah ...",["1/6","2/5","1/2","5/6","1/3"],0,"Untuk kejadian bebas, P(A∩B)=P(A)×P(B)=1/2×1/3=1/6."]];
+
+const $=id=>document.getElementById(id);
+const X=[150,550,950,1350],Y=[150,500,850,1200],RW=50,W=1500,H=1350;
+const pins=[[550,150],[1350,500],[950,850],[150,850],[1350,1200]];
+const blocks=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)blocks.push([X[i]+RW,Y[j]+RW,X[i+1]-X[i]-2*RW,Y[j+1]-Y[j]-2*RW]);
+const cv=$('cv'),cx=cv.getContext('2d');
+let idx=0,xp=0,done=false,running=false,paused=true,t0=0,tEnd=0,shake=0;
+let car,traffic=[],keys={};
+const roofs=blocks.map((b,n)=>{let r=[];for(let k=0;k<6;k++){r.push([b[0]+12+((n*37+k*53)%(b[2]-90)),b[1]+12+((n*71+k*29)%(b[3]-80)),50+(k*23+n*11)%40,40+(k*17+n*7)%30])}return r});
+
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('s'+n).classList.add('active');scrollTo(0,0);if(n===3){resize();paused=$('modal').classList.contains('show')}else paused=true}
+function resize(){let r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',()=>{if($('s3').classList.contains('active'))resize()});
+
+function mkTraffic(){traffic=[];const cols=['#ff9e35','#5ec8ff','#e56bff','#f2f2f2','#ff5c5c','#ffd23d'];
+for(let k=0;k<7;k++){let horiz=k%2===0,lane=(k%4)<2?1:-1,c=(horiz?Y:X)[1+(k%3)];
+traffic.push({h:horiz,fix:c+lane*18,p:Math.random()*(horiz?W:H),dir:lane,sp:1.2+Math.random()*.8,col:cols[k%6]})}}
+function startGame(){idx=0;xp=0;car={x:X[0],y:Y[0],a:0,v:0};mkTraffic();t0=performance.now();running=true;$('modal').classList.remove('show');updateHud();go(3);paused=false;if(!loopOn){loopOn=true;requestAnimationFrame(loop)}}
+let loopOn=false;
+function fmt(ms){let s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function updateHud(){$('xp').textContent=xp;$('no').textContent=Math.min(idx+1,5)+' / 5';$('fill').style.width=(idx/5*100)+'%';$('obj').innerHTML='Tujuan: <b>Misi '+(idx+1)+' — '+data[idx][0]+'</b><br>Ikuti panah hijau ke penanda.'}
+
+function step(){
+ const up=keys.ArrowUp||keys.w||keys.up,dn=keys.ArrowDown||keys.s||keys.down,lf=keys.ArrowLeft||keys.a||keys.left,rt=keys.ArrowRight||keys.d||keys.right;
+ if(up)car.v=Math.min(car.v+.12,4.6);else if(dn)car.v=Math.max(car.v-.15,-2);else car.v*=.97;
+ let turn=(lf?-1:0)+(rt?1:0);if(Math.abs(car.v)>.2)car.a+=turn*.045*Math.sign(car.v)*Math.min(1,Math.abs(car.v)/2);
+ let nx=car.x+Math.cos(car.a)*car.v,ny=car.y+Math.sin(car.a)*car.v;
+ const R=14;let hit=false;
+ for(const b of blocks){if(nx>b[0]-R&&nx<b[0]+b[2]+R&&ny>b[1]-R&&ny<b[1]+b[3]+R){hit=true;break}}
+ if(hit||nx<R||nx>W-R||ny<R||ny>H-R){if(Math.abs(car.v)>1.5)shake=8;car.v*=-.35}else{car.x=nx;car.y=ny}
+ for(const t of traffic){t.p+=t.dir*t.sp;let L=t.h?W:H;if(t.p>L+40)t.p=-40;if(t.p<-40)t.p=L+40;
+  let tx=t.h?t.p:t.fix,ty=t.h?t.fix:t.p;if(Math.hypot(tx-car.x,ty-car.y)<30){car.v*=.5;shake=8;car.x+=(car.x-tx)*.15;car.y+=(car.y-ty)*.15}}
+ let p=pins[idx];if(Math.hypot(p[0]-car.x,p[1]-car.y)<38)openMission()}
+
+function draw(now){
+ const w=cv.clientWidth,h=cv.clientHeight;
+ let camx=Math.max(0,Math.min(W-w,car.x-w/2)),camy=Math.max(0,Math.min(H-h,car.y-h/2));
+ if(W<w)camx=(W-w)/2;if(H<h)camy=(H-h)/2;
+ cx.fillStyle='#10181b';cx.fillRect(0,0,w,h);
+ cx.save();if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake-=.5}
+ cx.translate(-camx,-camy);
+ cx.fillStyle='#1a2a24';cx.fillRect(0,0,W,H);
+ cx.fillStyle='#38454b';
+ for(const y of Y)cx.fillRect(0,y-RW,W,RW*2);for(const x of X)cx.fillRect(x-RW,0,RW*2,H);
+ cx.strokeStyle='#caff3d66';cx.setLineDash([22,18]);cx.lineWidth=2;
+ for(const y of Y){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}for(const x of X){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}cx.setLineDash([]);
+ blocks.forEach((b,n)=>{cx.fillStyle='#2a363b';cx.fillRect(b[0],b[1],b[2],b[3]);cx.strokeStyle='#53636a';cx.lineWidth=2;cx.strokeRect(b[0],b[1],b[2],b[3]);
+  roofs[n].forEach((r,k)=>{cx.fillStyle=['#3b4a51','#46575f','#33434a'][k%3];cx.fillRect(r[0],r[1],r[2],r[3])})});
+ for(const t of traffic){cx.save();cx.translate(t.h?t.p:t.fix,t.h?t.fix:t.p);cx.rotate(t.h?(t.dir>0?0:Math.PI):(t.dir>0?Math.PI/2:-Math.PI/2));cx.fillStyle=t.col;cx.fillRect(-16,-9,32,18);cx.fillStyle='#0b1115';cx.fillRect(2,-7,8,14);cx.restore()}
+ pins.forEach((p,i)=>{if(i<idx)return;let act=i===idx,pulse=act?4*Math.sin(now/200):0;
+  cx.beginPath();cx.arc(p[0],p[1],30+pulse,0,7);cx.fillStyle=act?'#caff3d33':'#ffffff10';cx.fill();
+  cx.beginPath();cx.arc(p[0],p[1],20,0,7);cx.fillStyle=act?'#caff3d':'#6b7a80';cx.fill();
+  cx.fillStyle='#111';cx.font='bold 20px Arial';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i+1,p[0],p[1]+1)});
+ cx.save();cx.translate(car.x,car.y);cx.rotate(car.a);
+ cx.fillStyle='#00000055';cx.fillRect(-15,-8,34,22);
+ cx.fillStyle='#caff3d';cx.fillRect(-18,-10,36,20);cx.fillStyle='#0b1115';cx.fillRect(2,-8,9,16);cx.fillStyle='#ffffff';cx.fillRect(16,-9,3,5);cx.fillRect(16,4,3,5);cx.restore();
+ let p=pins[idx],ang=Math.atan2(p[1]-car.y,p[0]-car.x);
+ cx.save();cx.translate(car.x+Math.cos(ang)*46,car.y+Math.sin(ang)*46);cx.rotate(ang);cx.fillStyle='#ff9e35';cx.beginPath();cx.moveTo(10,0);cx.lineTo(-7,-8);cx.lineTo(-7,8);cx.fill();cx.restore();
+ cx.restore();
+ $('time').textContent=fmt((running?performance.now():tEnd)-t0)}
+
+function loop(now){if($('s3').classList.contains('active')){if(!paused&&running)step();draw(now)}requestAnimationFrame(loop)}
+
+addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)&&$('s3').classList.contains('active'))e.preventDefault();keys[k]=true});
+addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false});
+document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;
+ const on=e=>{e.preventDefault();keys[k]=true;b.classList.add('on')},off=e=>{e.preventDefault();keys[k]=false;b.classList.remove('on')};
+ b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off))});
+
+function openMission(){paused=true;keys={};car.v=0;done=false;let m=data[idx];
+ $('mtag').textContent='MISSION 0'+(idx+1);$('title').textContent=m[0];$('question').textContent=m[1];$('feedback').textContent='';
+ let box=$('choices');box.innerHTML='';
+ m[2].forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i,b);box.appendChild(b)});
+ let n=$('next');n.disabled=true;n.textContent=idx===4?'SELESAIKAN GAME ✓':'LANJUT MISI →';$('modal').classList.add('show')}
+function answer(i,btn){if(done)return;done=true;let m=data[idx];
+ [...document.querySelectorAll('.choice')].forEach((b,j)=>{b.disabled=true;if(j===m[3])b.classList.add('correct')});
+ if(i===m[3]){xp+=100;$('feedback').textContent='✓ BENAR! +100 XP. '+m[4]}else{btn.classList.add('wrong');$('feedback').textContent='✕ Belum tepat. '+m[4]}
+ $('next').disabled=false;$('xp').textContent=xp}
+function nextMission(){if(!done)return;$('modal').classList.remove('show');idx++;
+ if(idx<5){updateHud();paused=false}
+ else{running=false;tEnd=performance.now();idx=5;
+  $('finalxp').textContent=xp+' XP';$('rank').textContent=xp===500?'PROBABILITY LEGEND':xp>=300?'CITY EXPLORER':'ROOKIE MATHEMATICIAN';
+  $('result').textContent=xp===500?'Sempurna! Semua jawabanmu benar.':'Kamu sudah menuntaskan semua misi. Coba lagi untuk meningkatkan XP!';
+  $('ftime').textContent='Waktu tempuh: '+fmt(tEnd-t0);go(4);idx=4}}
+</script></body></html>
